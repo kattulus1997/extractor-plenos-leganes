@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "extractor-plenos-leganes"
+version = "0.1.0"
+description = "Extrae votaciones de actas PDF de plenos de Leganes y genera Excel revisables."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "Flask>=3.0",
+  "openpyxl>=3.1",
+  "pypdf>=4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+extractor-plenos = "extractor_plenos_leganes.cli:main"
+extractor-plenos-web = "extractor_plenos_leganes.web:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
